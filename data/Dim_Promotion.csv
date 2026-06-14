@@ -1,0 +1,11 @@
+PromotionKey,PromotionName,PromotionType,DiscountPct,Season
+1,No Promotion,None,0.0,All Year
+2,New Year Clearance,Clearance,0.2,Winter
+3,Spring Refresh,Seasonal,0.1,Spring
+4,Summer Splash,Seasonal,0.15,Summer
+5,Back to School,Seasonal,0.12,Autumn
+6,Black Friday,Flash,0.3,Holiday
+7,Cyber Monday,Flash,0.28,Holiday
+8,Holiday Bundle,Bundle,0.18,Holiday
+9,Loyalty Member,Loyalty,0.08,All Year
+10,Email Exclusive,Targeted,0.1,All Year

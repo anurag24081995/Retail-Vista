@@ -1,0 +1,22 @@
+/// What-If parameter: extra promotional discount applied on top of current (0% .. 30%).
+table 'Extra Discount %'
+	lineageTag: a65cf597-246e-4c41-b0a5-ae608e092e55
+
+	measure 'Extra Discount Value' = SELECTEDVALUE('Extra Discount %'[Extra Discount %], 0)
+		formatString: 0.0%
+		displayFolder: Scenario Inputs
+		lineageTag: 1af5bf07-2a8a-4e35-870c-e3d03022a551
+
+	column 'Extra Discount %'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 58fd37b1-4655-46c5-839e-e121a374986c
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Extra Discount %' = calculated
+		mode: import
+		source = GENERATESERIES(0, 0.3, 0.01)
+
+	annotation PBI_Id = ParamExtraDiscount
+

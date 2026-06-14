@@ -1,0 +1,20 @@
+{
+  "name": "RetailVista Corporate",
+  "dataColors": ["#1F3A5F", "#2E8B8B", "#E8A33D", "#C84B5A", "#5B6C8F", "#7FB3A6", "#A65D8E", "#3D9970", "#D27D3F", "#6C7A89"],
+  "background": "#FFFFFF",
+  "foreground": "#1F3A5F",
+  "foregroundNeutralSecondary": "#5B6C8F",
+  "tableAccent": "#2E8B8B",
+  "good": "#3D9970",
+  "neutral": "#E8A33D",
+  "bad": "#C84B5A",
+  "maximum": "#1F3A5F",
+  "center": "#E8A33D",
+  "minimum": "#C84B5A",
+  "textClasses": {
+    "title": { "fontSize": 14, "fontFace": "Segoe UI Semibold", "color": "#1F3A5F" },
+    "header": { "fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#1F3A5F" },
+    "label": { "fontSize": 10, "fontFace": "Segoe UI", "color": "#5B6C8F" },
+    "callout": { "fontSize": 28, "fontFace": "Segoe UI Semibold", "color": "#1F3A5F" }
+  }
+}

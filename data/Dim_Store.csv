@@ -1,0 +1,16 @@
+StoreKey,StoreName,StoreType,City,Region,Country,OpenDate
+1,New York Flagship,Flagship,New York,East,USA,2020-01-01
+2,Boston Mall,Mall,Boston,East,USA,2017-01-01
+3,Miami Outlet,Outlet,Miami,East,USA,2015-01-01
+4,Chicago Flagship,Flagship,Chicago,Central,USA,2013-01-01
+5,Dallas Mall,Mall,Dallas,Central,USA,2017-01-01
+6,Denver Outlet,Outlet,Denver,Central,USA,2011-01-01
+7,Los Angeles Flagship,Flagship,Los Angeles,West,USA,2017-01-01
+8,Seattle Mall,Mall,Seattle,West,USA,2011-01-01
+9,San Francisco Mall,Mall,San Francisco,West,USA,2017-01-01
+10,Toronto Flagship,Flagship,Toronto,Canada,Canada,2017-01-01
+11,Vancouver Mall,Mall,Vancouver,Canada,Canada,2011-01-01
+12,London Flagship,Flagship,London,Europe,UK,2019-01-01
+13,Manchester Outlet,Outlet,Manchester,Europe,UK,2014-01-01
+14,Berlin Mall,Mall,Berlin,Europe,Germany,2019-01-01
+15,Online Store,Online,Online,Online,Online,2012-01-01

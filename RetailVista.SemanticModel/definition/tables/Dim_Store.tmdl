@@ -1,0 +1,83 @@
+table Dim_Store
+	lineageTag: 39c42d47-4869-4b2a-b830-8abe8b02f6a1
+
+	column StoreKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dfc2e0d9-5bc2-4b44-b0ba-789d69fc685f
+		summarizeBy: none
+		sourceColumn: StoreKey
+
+	column StoreName
+		dataType: string
+		lineageTag: df2bf9ec-7a09-4657-b4f0-c1ffe8ef8ee4
+		summarizeBy: none
+		sourceColumn: StoreName
+
+	column StoreType
+		dataType: string
+		lineageTag: e338aad3-92fe-4ea7-b8b6-c2117285406b
+		summarizeBy: none
+		sourceColumn: StoreType
+
+	column City
+		dataType: string
+		lineageTag: 0531e9b2-7be8-45e5-9ace-5213930071ee
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column Region
+		dataType: string
+		lineageTag: c7e2937d-f038-41c4-b27c-b6189d50eee7
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Country
+		dataType: string
+		lineageTag: 4f1650c4-59b0-4290-b09a-dc7fdf213197
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	column OpenDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d8df42fd-e71f-403d-9085-5a81a7d9dfdd
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	hierarchy 'Store Geography'
+		lineageTag: f74e8b7d-5559-4f75-94e3-68bc4cdc4318
+
+		level Country
+			lineageTag: 34c6a010-3afa-4c87-bc6e-05cb3c29ee0d
+			column: Country
+
+		level Region
+			lineageTag: f274d2d0-cac9-4aa3-a08a-36d6e48046af
+			column: Region
+
+		level City
+			lineageTag: 10a10e77-cf52-4898-bb3a-f73171462bff
+			column: City
+
+		level Store
+			lineageTag: fb3a0343-332c-46d6-bfb8-a4d9c4980953
+			column: StoreName
+
+	partition Dim_Store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Store.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"StoreKey", Int64.Type}, {"StoreName", type text}, {"StoreType", type text}, {"City", type text}, {"Region", type text}, {"Country", type text}, {"OpenDate", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

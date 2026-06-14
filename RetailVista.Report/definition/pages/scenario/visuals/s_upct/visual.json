@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "s_upct",
+  "position": {
+    "x": 962,
+    "y": 170,
+    "z": 8,
+    "height": 130,
+    "width": 294,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sales Uplift %"
+                }
+              },
+              "queryRef": "_Measures.Sales Uplift %",
+              "nativeQueryRef": "Sales Uplift %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales Uplift %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

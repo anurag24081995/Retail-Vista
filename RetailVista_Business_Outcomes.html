@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailVista — Business Problem, Outcomes &amp; Insights</title>
+<style>
+  :root{--navy:#1F3A5F;--teal:#2E8B8B;--amber:#E8A33D;--red:#C84B5A;--green:#3D9970;
+    --ink:#22303f;--muted:#5B6C8F;--line:#E1E6EE;--bg:#EEF1F6;--card:#FFFFFF;}
+  *{box-sizing:border-box}html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:15px}
+  a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+  header.top{background:linear-gradient(120deg,#15263c,#1F3A5F 55%,#2E8B8B);color:#fff;padding:42px 40px 34px;text-align:center}
+  header.top h1{margin:0 0 8px;font-size:30px;font-weight:700}
+  header.top p{margin:0 auto;color:#cdd9ea;max-width:760px}
+  .wrap{max-width:980px;margin:0 auto;padding:30px 28px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin:0 0 22px;box-shadow:0 1px 4px rgba(31,58,95,.06)}
+  h2{color:var(--navy);font-size:22px;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  h2 .ic{display:inline-flex;width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:18px}
+  h3{color:var(--navy);font-size:16px;margin:18px 0 8px}
+  p.lead{color:var(--muted);font-size:16px}
+  .kpis{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}
+  .kpi{flex:1;min-width:150px;background:linear-gradient(160deg,#fff,#f4f7fb);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:16px}
+  .kpi .v{font-size:27px;font-weight:700;color:var(--navy)}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0}
+  .flow .box{border-radius:10px;padding:16px;color:#fff}
+  .flow .p{background:linear-gradient(160deg,#c84b5a,#a23a47)}
+  .flow .s{background:linear-gradient(160deg,#2E8B8B,#1f6b6b)}
+  .flow .o{background:linear-gradient(160deg,#3D9970,#2c7553)}
+  .flow h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;opacity:.9}
+  .flow p{margin:0;font-size:13.5px;line-height:1.45}
+  ul{margin:8px 0}li{margin:5px 0}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .icard{border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:9px;padding:14px 16px;background:#fff}
+  .icard .t{font-weight:700;color:var(--navy);margin-bottom:3px}
+  .icard .d{font-size:13.5px;color:var(--ink)}
+  .icard .n{color:var(--teal);font-weight:700}
+  table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f6fa;color:var(--navy)}
+  .q{font-style:italic;color:var(--navy)}
+  .out{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+  .out .chk{color:var(--green);font-size:20px;line-height:1.2}
+  .out .txt b{color:var(--navy)}
+  .ok{background:#eef8f2;border-left:4px solid var(--green);padding:14px 18px;border-radius:8px;margin:14px 0}
+  .muted{color:var(--muted)}.small{font-size:13px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:20px}
+  @media(max-width:820px){.flow,.cards{grid-template-columns:1fr}}
+  .xnav{background:#16273d;color:#cdd9ea;text-align:center;padding:11px 16px;font-size:13.5px;border-bottom:3px solid #2E8B8B}
+  .xnav a{color:#7FB3A6;font-weight:600}.xnav .here{color:#fff;font-weight:700}
+  .shot{display:block;width:100%;max-width:1006px;margin:12px auto 6px;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 8px rgba(31,58,95,.14)}
+  .cap{text-align:center;font-size:12px;color:var(--muted);margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>RetailVista — Business Problem, Outcomes &amp; Insights</h1>
+  <p>How a unified Power BI analytics solution turned three years of scattered transactional data into a single, decision-ready view — and the business value it delivers.</p>
+</header>
+<div class="xnav"><strong>RetailVista&nbsp;docs:</strong>
+  <span class="here">Business Outcomes (this page)</span> &nbsp;&middot;&nbsp;
+  <a href="RetailVista_Knowledge_Transfer.html">Knowledge Transfer</a> &nbsp;&middot;&nbsp;
+  <a href="README.md">README</a>
+</div>
+
+<div class="wrap">
+
+<section>
+  <h2><span class="ic">!</span> The Business Problem</h2>
+  <p class="lead">RetailVista is a multi-channel retailer (USA, Canada, UK, Germany &amp; Online) across five product categories. Like many mid-size retailers, it was <strong>data-rich but insight-poor</strong>.</p>
+  <p>Transactional data lived in source systems and ad-hoc spreadsheets. There was no single, trusted view of performance, so leadership struggled to answer basic but critical questions quickly and consistently:</p>
+  <ul>
+    <li class="q">"Are we actually growing — and where is the growth coming from?"</li>
+    <li class="q">"Which products and customers create the most value, and which drain margin?"</li>
+    <li class="q">"Are we hitting our targets, by region and category?"</li>
+    <li class="q">"How is the shift to online changing the business?"</li>
+    <li class="q">"If we change pricing or promotions, what happens to revenue <em>and</em> margin?"</li>
+  </ul>
+  <p>The result was <strong>slow, reactive, spreadsheet-driven decisions</strong> — different numbers in every meeting, no time-intelligence (YoY/YTD) without manual rework, no way to test a pricing idea before committing to it.</p>
+</section>
+
+<section>
+  <h2><span class="ic">&rarr;</span> From Problem to Outcome</h2>
+  <div class="flow">
+    <div class="box p"><h4>Problem</h4><p>Scattered data, no single source of truth, reactive decisions, no scenario testing.</p></div>
+    <div class="box s"><h4>Solution</h4><p>One governed semantic model (star schema, 39 measures) + a 6-page interactive report covering sales, trends, products, customers &amp; what-if planning.</p></div>
+    <div class="box o"><h4>Outcome</h4><p>Self-service, trusted answers in seconds; targets tracked; margin protected; pricing decisions tested before they're made.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ic">★</span> What We Achieved (Outcomes)</h2>
+  <p class="lead">The report replaces manual reporting with a single, reusable analytics asset. Concretely, it delivers:</p>
+
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>A single source of truth.</b> Three years of multi-table data (~85,000 sales lines) unified into one star-schema model — every visual and meeting now uses the same definitions.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>Instant, self-service answers.</b> Decision-makers slice by year, channel, category, region, segment and brand across 6 pages — no analyst request, no waiting.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>Built-in time intelligence.</b> Year-over-year, YTD, rolling 3-month average and moving annual total are pre-built — trend and seasonality are visible at a glance, with no manual calculation.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>Target accountability.</b> Actual-vs-target attainment and variance are tracked by month, category and region, so plan gaps surface early.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>Customer &amp; product intelligence.</b> New-vs-returning customers, segment value, and product ABC/Pareto + margin-vs-revenue analysis pinpoint where value is created and lost.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>Decision simulation (What-If).</b> Leaders can model price, discount and demand changes and watch projected sales <em>and</em> margin react live — testing a strategy before committing budget.</div></div>
+  <div class="out"><div class="chk">✓</div><div class="txt"><b>A reusable, governed asset.</b> The whole solution is text-based and version-controllable, so it can be audited, extended and rebuilt deterministically.</div></div>
+
+  <div class="ok"><strong>Net effect:</strong> the business moves from <em>"what happened?"</em> reported slowly, to <em>"what's happening, why, and what should we do next?"</em> answered in seconds — with the ability to pressure-test the answer.</div>
+</section>
+
+<section>
+  <h2><span class="ic">$</span> The Numbers at a Glance</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$24.4M</div><div class="l">Total revenue (2023–2025)</div></div>
+    <div class="kpi"><div class="v">~14%</div><div class="l">Annual growth (CAGR)</div></div>
+    <div class="kpi"><div class="v">39.3%</div><div class="l">Gross margin</div></div>
+    <div class="kpi"><div class="v">33,333</div><div class="l">Orders · $732 AOV</div></div>
+    <div class="kpi"><div class="v">36%</div><div class="l">Online share &amp; rising</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ic">◆</span> Key Insights</h2>
+  <div class="cards">
+    <div class="icard"><div class="t">Growth is real — and seasonal</div><div class="d">Revenue climbed <span class="n">$7.1M → $7.9M → $9.4M</span> (2023→2025). Every year peaks hard in <span class="n">Nov–Dec (~1.5×</span> the spring baseline).</div></div>
+    <div class="icard"><div class="t">Electronics leads, Beauty earns</div><div class="d">Category mix: Electronics <span class="n">42.9%</span>, Sports 21.1%, Home 17.7%, Apparel 11.9%, Beauty 6.4% — but Beauty carries the <span class="n">highest margin</span>.</div></div>
+    <div class="icard"><div class="t">The channel is shifting online</div><div class="d">Online is <span class="n">~36%</span> of revenue and grows share every year — a structural change worth investing behind.</div></div>
+    <div class="icard"><div class="t">Corporate customers spend most</div><div class="d"><span class="n">30–40%</span> of buyers each year are net-new, yet <span class="n">Corporate</span> customers have the highest revenue per head — a clear retention/cross-sell target.</div></div>
+    <div class="icard"><div class="t">Target attainment is uneven</div><div class="d">Some Region × Category cells consistently <span class="n">beat plan</span> while others lag — visible on the Sales Trends page for fast course-correction.</div></div>
+    <div class="icard"><div class="t">A few products drive the bulk</div><div class="d">ABC analysis shows a small set of <span class="n">"A" products</span> generate most revenue (classic Pareto); some high-revenue lines run below-average margin.</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="ic">➜</span> Recommended Actions</h2>
+  <table>
+    <tr><th>#</th><th>Action</th><th>Why (from the data)</th></tr>
+    <tr><td>1</td><td><b>Own Q4.</b> Pull promo inventory forward; staff for the Nov–Dec surge.</td><td>The holiday peak (~1.5× baseline) repeats every year — the single biggest revenue lever.</td></tr>
+    <tr><td>2</td><td><b>Protect margin on discount-led categories.</b> Cap extra discount where projected margin falls below ~39%.</td><td>The What-If planner shows deeper discounts lift volume but compress margin.</td></tr>
+    <tr><td>3</td><td><b>Invest behind the online channel.</b></td><td>Online share is structurally rising year over year.</td></tr>
+    <tr><td>4</td><td><b>Grow revenue-per-customer.</b> Convert net-new buyers into repeat, Corporate-style accounts.</td><td>Corporate spends most per head; a large share of buyers are first-timers.</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="ic">▣</span> How to Explore It</h2>
+  <p>Open <code>RetailVista.pbip</code> in Power BI Desktop and walk the six pages:</p>
+  <table>
+    <tr><th>Page</th><th>Answers the question…</th></tr>
+    <tr><td>Executive Overview</td><td>How are we doing overall — sales, margin, growth, by region &amp; channel?</td></tr>
+    <tr><td>Sales Trends &amp; Targets</td><td>What's the trend, and are we hitting plan?</td></tr>
+    <tr><td>Product &amp; Category</td><td>Which products win, and which hurt margin?</td></tr>
+    <tr><td>Customer Insights</td><td>Who buys, who's new, who's most valuable?</td></tr>
+    <tr><td>What-If Scenario Planner</td><td>What happens if we change price / discount / demand?</td></tr>
+    <tr><td>Insights &amp; Narrative</td><td>The story and recommended actions.</td></tr>
+  </table>
+  <p class="small muted">For the full technical breakdown (data dictionary, model, every measure &amp; DAX, all visuals, and the build toolchain), see <a href="RetailVista_Knowledge_Transfer.html">RetailVista_Knowledge_Transfer.html</a>.</p>
+</section>
+
+<footer>RetailVista — business outcomes summary · figures reflect the current demo dataset (2023–2025).</footer>
+</div>
+</body>
+</html>

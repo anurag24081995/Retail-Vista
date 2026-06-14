@@ -1,0 +1,34 @@
+/// Calculation group: reframes ANY selected measure (Total Sales, Gross Profit,
+/// Orders ...) through a time lens chosen in a single slicer. Items apply in
+/// definition order.
+table 'Time Intelligence'
+	lineageTag: 015f3761-1b08-4948-a077-9057dae63f0f
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Current = SELECTEDMEASURE ()
+
+		calculationItem 'Prior Year' = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dim_Date[Date] ) )
+
+		calculationItem 'Rolling 12M' = CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -12, MONTH ) )
+
+	column 'Time Calc'
+		dataType: string
+		lineageTag: b03886d4-bbae-404b-9b81-3e0c2a9e90de
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+	column Ordinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 719ee41c-431d-491f-a487-631fbbbaf792
+		summarizeBy: none
+		sourceColumn: Ordinal
+
+	annotation PBI_Id = TimeIntelCalcGroup
+

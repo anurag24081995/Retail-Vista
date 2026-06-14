@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "s_uplift",
+  "position": {
+    "x": 962,
+    "y": 24,
+    "z": 5,
+    "height": 130,
+    "width": 294,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sales Uplift Delta"
+                }
+              },
+              "queryRef": "_Measures.Sales Uplift Delta",
+              "nativeQueryRef": "Sales Uplift Delta"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales Delta'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "c_tr_mat",
+  "position": {
+    "x": 806,
+    "y": 104,
+    "z": 6,
+    "height": 96,
+    "width": 217,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sales MAT"
+                }
+              },
+              "queryRef": "_Measures.Sales MAT",
+              "nativeQueryRef": "Sales MAT"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Moving Annual Total'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

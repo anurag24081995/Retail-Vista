@@ -1,0 +1,22 @@
+/// What-If parameter: simulated change in demand / units (-20% .. +50%).
+table 'Demand Uplift %'
+	lineageTag: 47a92df8-5dce-4dee-bd80-2a3c893b8e4b
+
+	measure 'Demand Uplift Value' = SELECTEDVALUE('Demand Uplift %'[Demand Uplift %], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Scenario Inputs
+		lineageTag: 155c0869-e785-4352-8b3e-68ecefb4a59b
+
+	column 'Demand Uplift %'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5c691391-fcd0-4caa-adb0-28aab5cad78a
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Demand Uplift %' = calculated
+		mode: import
+		source = GENERATESERIES(-0.2, 0.5, 0.05)
+
+	annotation PBI_Id = ParamDemandUplift
+

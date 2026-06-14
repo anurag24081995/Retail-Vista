@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RetailVista — Power BI Knowledge Transfer</title>
+<style>
+  :root{
+    --navy:#1F3A5F; --teal:#2E8B8B; --amber:#E8A33D; --red:#C84B5A; --green:#3D9970;
+    --ink:#22303f; --muted:#5B6C8F; --line:#E1E6EE; --bg:#EEF1F6; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:15px}
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code,kbd{font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:.86em;background:#eef2f7;color:#11304f;padding:1px 5px;border-radius:4px}
+  pre{background:#0f2238;color:#e7eef7;padding:14px 16px;border-radius:8px;overflow:auto;font-family:"Cascadia Code",Consolas,monospace;font-size:13px;line-height:1.5}
+  pre .k{color:#7fd1c4}.pre .n{color:#e8a33d}
+  /* layout */
+  header.top{background:linear-gradient(120deg,#15263c,#1F3A5F 55%,#2E8B8B);color:#fff;padding:38px 40px 30px}
+  header.top h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:.2px}
+  header.top p{margin:0;color:#cdd9ea;max-width:880px}
+  .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:3px 12px;font-size:12px;margin:10px 8px 0 0;color:#fff}
+  .wrap{display:flex;align-items:flex-start;max-width:1280px;margin:0 auto}
+  nav.toc{position:sticky;top:0;align-self:flex-start;width:250px;min-width:250px;height:100vh;overflow:auto;padding:24px 16px;background:#16273d;color:#cdd9ea;font-size:13.5px}
+  nav.toc h3{color:#7FB3A6;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+  nav.toc a{display:block;color:#cdd9ea;padding:5px 10px;border-radius:6px;border-left:3px solid transparent}
+  nav.toc a:hover{background:rgba(255,255,255,.07);text-decoration:none;border-left-color:var(--amber)}
+  main{flex:1;padding:30px 42px;max-width:1030px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 28px;margin:0 0 22px;box-shadow:0 1px 3px rgba(31,58,95,.05)}
+  h2{color:var(--navy);font-size:22px;margin:0 0 4px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+  h2 .num{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;font-size:14px;padding:2px 9px;margin-right:10px;vertical-align:middle}
+  h3{color:var(--navy);font-size:16px;margin:22px 0 8px}
+  h4{color:var(--teal);font-size:14px;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+  p.lead{color:var(--muted);margin-top:2px}
+  table{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:13.5px}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f3f6fa;color:var(--navy);font-weight:600;border-bottom:2px solid var(--line)}
+  tr:hover td{background:#f8fafc}
+  .pill{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11.5px;font-weight:600;color:#fff}
+  .fact{background:var(--navy)} .dim{background:var(--teal)} .calc{background:var(--amber);color:#3a2b00} .grp{background:var(--red)}
+  .t-int{color:#2563a8}.t-txt{color:#2e7d6b}.t-num{color:#9a5b00}.t-date{color:#7a3aa6}
+  .kpis{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}
+  .kpi{flex:1;min-width:150px;background:linear-gradient(160deg,#fff,#f4f7fb);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:14px 16px}
+  .kpi .v{font-size:26px;font-weight:700;color:var(--navy);font-family:"Segoe UI Semibold"}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .note{background:#fff7e9;border-left:4px solid var(--amber);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .ok{background:#eef8f2;border-left:4px solid var(--green);padding:12px 16px;border-radius:6px;margin:14px 0}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  .star{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;line-height:1.45;background:#0f2238;color:#e7eef7;padding:16px;border-radius:8px;white-space:pre;overflow:auto}
+  .legend span{margin-right:14px;font-size:12px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:24px}
+  @media(max-width:900px){nav.toc{display:none}main{padding:20px}.grid2{grid-template-columns:1fr}}
+  .xnav{background:#16273d;color:#cdd9ea;text-align:center;padding:11px 16px;font-size:13.5px;border-bottom:3px solid #2E8B8B}
+  .xnav a{color:#7FB3A6;font-weight:600}.xnav .here{color:#fff;font-weight:700}
+  .shot{display:block;width:100%;max-width:1006px;margin:12px auto 6px;border:1px solid var(--line);border-radius:9px;box-shadow:0 2px 8px rgba(31,58,95,.14)}
+  .cap{text-align:center;font-size:12px;color:var(--muted);margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>RetailVista — Knowledge Transfer Document</h1>
+  <p>Everything you need to understand the RetailVista Power BI demo: the data, the star-schema model, every measure and its DAX, the calculation group and what-if parameters, and a page-by-page breakdown of all visuals and the business story they tell.</p>
+  <div>
+    <span class="badge">Domain: Retail / E-commerce</span>
+    <span class="badge">Format: PBIP (TMDL + PBIR)</span>
+    <span class="badge">Period: 2023–2025</span>
+    <span class="badge">~85K sales rows</span>
+    <span class="badge">39 measures · 6 pages</span>
+  </div>
+</header>
+<div class="xnav"><strong>RetailVista&nbsp;docs:</strong>
+  <a href="RetailVista_Business_Outcomes.html">Business Outcomes</a> &nbsp;&middot;&nbsp;
+  <span class="here">Knowledge Transfer (this page)</span> &nbsp;&middot;&nbsp;
+  <a href="README.md">README</a>
+</div>
+
+<div class="wrap">
+<nav class="toc">
+  <h3>Contents</h3>
+  <a href="#overview">1 · Overview</a>
+  <a href="#open">2 · Open &amp; Refresh</a>
+  <a href="#files">3 · Project Structure</a>
+  <a href="#data">4 · Data Dictionary</a>
+  <a href="#model">5 · Data Model</a>
+  <a href="#measures">6 · Measures &amp; DAX</a>
+  <a href="#whatif">7 · What-If &amp; Calc Group</a>
+  <a href="#visuals">8 · Visualizations</a>
+  <a href="#insights">9 · Insights</a>
+  <a href="#repro">10 · Reproduce / Maintain</a>
+  <a href="#tooling">11 · How it was built</a>
+</nav>
+
+<main>
+
+<section id="overview">
+  <h2><span class="num">1</span>Overview</h2>
+  <p class="lead">RetailVista is a fictional multi-channel retailer (USA, Canada, UK, Germany + Online) selling across five product categories. This report turns three years of transactional data into an executive analytics solution.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">$24.4M</div><div class="l">Total revenue (3 yrs)</div></div>
+    <div class="kpi"><div class="v">33,333</div><div class="l">Orders</div></div>
+    <div class="kpi"><div class="v">$732</div><div class="l">Avg order value</div></div>
+    <div class="kpi"><div class="v">39.3%</div><div class="l">Gross margin</div></div>
+    <div class="kpi"><div class="v">~14%</div><div class="l">Revenue CAGR</div></div>
+  </div>
+  <p>The solution is delivered as a <strong>PBIP project</strong> — a text-based Power BI format with two parts:</p>
+  <ul>
+    <li><strong>Semantic model</strong> (<code>RetailVista.SemanticModel</code>, written in <strong>TMDL</strong>) — tables, relationships, measures, hierarchies, a calculation group and what-if parameters.</li>
+    <li><strong>Report</strong> (<code>RetailVista.Report</code>, written in <strong>PBIR</strong>) — 6 pages of native visuals.</li>
+  </ul>
+  <p>Data is dummy but realistic: it has baked-in seasonality (Q4 holiday peak ≈ 1.5× the spring baseline), ~14%/year growth, weekend uplift, promotion-driven discounts, and a rising online channel mix.</p>
+</section>
+
+<section id="open">
+  <h2><span class="num">2</span>Opening &amp; Refreshing</h2>
+  <ol>
+    <li>Open <strong>Power BI Desktop</strong> (a 2024+ build with PBIR support).</li>
+    <li><code>File → Open</code> → select <code>RetailVista.pbip</code>.</li>
+    <li>When the yellow/blue banners appear ("calculated objects need refresh" / "tables have incomplete or no data"), click <strong>Refresh now</strong>. This loads the CSV data and materializes the calculated tables. These banners are normal on first open — not errors.</li>
+  </ol>
+  <div class="note"><strong>DataFolder parameter.</strong> All tables load from the CSVs via a Power Query parameter named <code>DataFolder</code> (currently <code>C:\Users\AnuragGupta\Work\Power BI Project\data\</code>). To relocate the project, change that one value in <em>Transform data → Manage parameters → DataFolder</em> and refresh.</div>
+  <div class="note"><strong>Theme.</strong> The corporate palette lives in <code>scripts/theme.json</code>. Apply it via <em>View → Themes → Browse for themes → scripts/theme.json</em>.</div>
+</section>
+
+<section id="files">
+  <h2><span class="num">3</span>Project Structure</h2>
+<pre>RetailVista.pbip                      &larr; open this in Power BI Desktop
+data/                                 &larr; 7 dummy CSV datasets
+  Dim_Date.csv  Dim_Product.csv  Dim_Store.csv  Dim_Customer.csv
+  Dim_Promotion.csv  Fact_Sales.csv  Fact_Targets.csv
+RetailVista.SemanticModel/            &larr; TMDL model
+  definition/
+    model.tmdl  database.tmdl  relationships.tmdl  expressions.tmdl
+    tables/  (one .tmdl per table, incl. _Measures &amp; Time Intelligence)
+RetailVista.Report/                   &larr; PBIR report
+  definition/pages/  (overview, trends, product, customer, scenario, insights)
+scripts/
+  generate_data.py      &larr; (re)generates the dummy data, deterministic
+  theme.json            &larr; corporate theme
+  build_visuals.sh, layout2.sh   &larr; report build / layout
+  validate_tmdl.py, check_report_refs.py, fix_field_kinds.py  &larr; validators
+INSIGHTS.md  README.md  RetailVista_Knowledge_Transfer.html (this file)</pre>
+</section>
+
+<section id="data">
+  <h2><span class="num">4</span>Data Dictionary</h2>
+  <p class="lead">Two fact tables and five source dimensions (plus a conformed <code>Dim_Category</code> built inside the model). Row counts reflect the current generated data.</p>
+
+  <h3><span class="pill fact">FACT</span> Fact_Sales <span class="muted small">— 85,332 rows · grain: one order line</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+    <tr><td>SalesKey</td><td class="t-int">Int64</td><td>Surrogate line key (hidden)</td></tr>
+    <tr><td>OrderNumber</td><td class="t-txt">Text</td><td>Order id (an order = 1–5 lines); used for Order Count</td></tr>
+    <tr><td>OrderDate</td><td class="t-date">Date</td><td>Order date → relates to Dim_Date</td></tr>
+    <tr><td>ShipDate</td><td class="t-date">Date</td><td>Ship date (1–5 days after order)</td></tr>
+    <tr><td>CustomerKey / ProductKey / StoreKey / PromotionKey</td><td class="t-int">Int64</td><td>Foreign keys to the dimensions (hidden)</td></tr>
+    <tr><td>Channel</td><td class="t-txt">Text</td><td>Online / In-Store</td></tr>
+    <tr><td>Quantity</td><td class="t-int">Int64</td><td>Units on the line</td></tr>
+    <tr><td>UnitPrice / UnitCost</td><td class="t-num">Decimal</td><td>Per-unit price / cost</td></tr>
+    <tr><td>DiscountAmount</td><td class="t-num">Decimal</td><td>Promo discount applied to the line</td></tr>
+    <tr><td>SalesAmount</td><td class="t-num">Decimal</td><td>Net revenue = Qty×UnitPrice − Discount</td></tr>
+    <tr><td>COGS</td><td class="t-num">Decimal</td><td>Cost of goods = Qty×UnitCost</td></tr>
+  </table>
+
+  <h3><span class="pill fact">FACT</span> Fact_Targets <span class="muted small">— 1,080 rows · grain: month × category × region</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Description</th></tr>
+    <tr><td>TargetMonth</td><td class="t-date">Date</td><td>Month-start date → relates to Dim_Date</td></tr>
+    <tr><td>Category</td><td class="t-txt">Text</td><td>→ relates to Dim_Category</td></tr>
+    <tr><td>Region</td><td class="t-txt">Text</td><td>Target region</td></tr>
+    <tr><td>TargetAmount</td><td class="t-num">Decimal</td><td>Monthly revenue target (≈ actuals × 0.90–1.18 stretch)</td></tr>
+  </table>
+
+  <h3><span class="pill dim">DIM</span> Dim_Date <span class="muted small">— 1,096 rows · 2023-01-01 → 2025-12-31</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+    <tr><td>Date</td><td class="t-date">Date</td><td>Key column for time intelligence</td></tr>
+    <tr><td>DateKey</td><td class="t-int">Int64</td><td>yyyymmdd integer</td></tr>
+    <tr><td>Year, Quarter, QuarterNo, MonthNo, MonthName, MonthYear, MonthYearSort, WeekOfYear, DayNo, DayName</td><td class="t-txt">Mixed</td><td>MonthName sorts by MonthNo; MonthYear sorts by MonthYearSort; Quarter by QuarterNo</td></tr>
+    <tr><td>IsWeekend, FiscalYear, FiscalYearLabel</td><td class="t-txt">Mixed</td><td>Fiscal year starts April</td></tr>
+  </table>
+  <p class="small muted">Hierarchy: <strong>Calendar Hierarchy</strong> = Year ▸ Quarter ▸ Month.</p>
+
+  <h3><span class="pill dim">DIM</span> Dim_Product <span class="muted small">— 47 rows</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+    <tr><td>ProductKey</td><td class="t-int">Int64</td><td>Key (hidden)</td></tr>
+    <tr><td>ProductName, Subcategory, Category, Brand</td><td class="t-txt">Text</td><td>5 categories, ~13 subcategories</td></tr>
+    <tr><td>ListPrice, StandardCost</td><td class="t-num">Decimal</td><td>Catalogue price / cost</td></tr>
+  </table>
+  <p class="small muted">Hierarchy: <strong>Product Hierarchy</strong> = Category ▸ Subcategory ▸ Product. Category relates to the conformed Dim_Category.</p>
+
+  <h3><span class="pill dim">DIM</span> Dim_Customer <span class="muted small">— 2,200 rows</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+    <tr><td>CustomerKey</td><td class="t-int">Int64</td><td>Key (hidden)</td></tr>
+    <tr><td>CustomerName, Segment, Gender, AgeBand, City, Region, Country</td><td class="t-txt">Text</td><td>Segments: Consumer / Corporate / Small Business</td></tr>
+    <tr><td>Age</td><td class="t-int">Int64</td><td>18–80</td></tr>
+    <tr><td>SignupDate</td><td class="t-date">Date</td><td>Account creation date</td></tr>
+  </table>
+
+  <h3><span class="pill dim">DIM</span> Dim_Store <span class="muted small">— 15 rows</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+    <tr><td>StoreKey</td><td class="t-int">Int64</td><td>Key (hidden)</td></tr>
+    <tr><td>StoreName, StoreType, City, Region, Country</td><td class="t-txt">Text</td><td>Flagship / Mall / Outlet / Online; City &amp; Country are geo-tagged for maps</td></tr>
+    <tr><td>OpenDate</td><td class="t-date">Date</td><td>Store open date</td></tr>
+  </table>
+  <p class="small muted">Hierarchy: <strong>Store Geography</strong> = Country ▸ Region ▸ City ▸ Store.</p>
+
+  <h3><span class="pill dim">DIM</span> Dim_Promotion <span class="muted small">— 10 rows</span></h3>
+  <table>
+    <tr><th>Column</th><th>Type</th><th>Notes</th></tr>
+    <tr><td>PromotionKey</td><td class="t-int">Int64</td><td>Key (hidden)</td></tr>
+    <tr><td>PromotionName, PromotionType, Season</td><td class="t-txt">Text</td><td>Black Friday, Cyber Monday, Seasonal, Clearance, Loyalty…</td></tr>
+    <tr><td>DiscountPct</td><td class="t-num">Decimal</td><td>Discount rate for that promo (0–30%)</td></tr>
+  </table>
+
+  <h3><span class="pill calc">CALC</span> Dim_Category <span class="muted small">— conformed dimension (5 rows, DATATABLE)</span></h3>
+  <p class="small">A small independent table of the 5 categories. It sits on the "one" side of relationships to <strong>both</strong> Dim_Product and Fact_Targets, so a single Category slicer filters Sales and Targets together. Built as a <code>DATATABLE</code> (not derived from Dim_Product) to avoid a calculated-table dependency loop.</p>
+</section>
+
+<section id="model">
+  <h2><span class="num">5</span>Data Model (Star Schema)</h2>
+  <div class="star">                         ┌───────────────┐
+                         │   Dim_Date    │  Calendar hierarchy
+                         └──────┬────────┘
+  ┌────────────┐               │               ┌──────────────┐
+  │Dim_Customer│──────┐        │        ┌──────│ Dim_Promotion│
+  └────────────┘      │        │        │      └──────────────┘
+  ┌────────────┐   ┌──┴────────┴────────┴──┐   ┌──────────────┐
+  │ Dim_Store  │───│      Fact_Sales       │───│ Dim_Product  │
+  └────────────┘   └───────────────────────┘   └──────┬───────┘
+                                                       │ Category
+                   ┌──────────────┐            ┌───────┴──────┐
+                   │ Fact_Targets │────────────│ Dim_Category │ (conformed)
+                   └──────────────┘            └──────────────┘
+</div>
+  <h3>Relationships (8)</h3>
+  <table>
+    <tr><th>From (many)</th><th>To (one)</th><th>Purpose</th></tr>
+    <tr><td>Fact_Sales[OrderDate]</td><td>Dim_Date[Date]</td><td>Time intelligence on sales</td></tr>
+    <tr><td>Fact_Sales[CustomerKey]</td><td>Dim_Customer[CustomerKey]</td><td>Customer analysis</td></tr>
+    <tr><td>Fact_Sales[ProductKey]</td><td>Dim_Product[ProductKey]</td><td>Product analysis</td></tr>
+    <tr><td>Fact_Sales[StoreKey]</td><td>Dim_Store[StoreKey]</td><td>Geography / store analysis</td></tr>
+    <tr><td>Fact_Sales[PromotionKey]</td><td>Dim_Promotion[PromotionKey]</td><td>Promotion analysis</td></tr>
+    <tr><td>Fact_Targets[TargetMonth]</td><td>Dim_Date[Date]</td><td>Target vs actual over time</td></tr>
+    <tr><td>Dim_Product[Category]</td><td>Dim_Category[Category]</td><td>Conformed category (sales side)</td></tr>
+    <tr><td>Fact_Targets[Category]</td><td>Dim_Category[Category]</td><td>Conformed category (target side)</td></tr>
+  </table>
+  <div class="ok"><strong>Why a conformed Dim_Category?</strong> Fact_Sales reaches a category only through Dim_Product, while Fact_Targets carries its own Category column. Routing both through one small Dim_Category table lets a single slicer filter both fact tables with no ambiguous filter paths.</div>
+  <p class="small muted">All relationships are single-direction, many-to-one. Measures live on a dedicated hidden <code>_Measures</code> table.</p>
+</section>
+
+<section id="measures">
+  <h2><span class="num">6</span>Measures &amp; DAX</h2>
+  <p class="lead">39 measures organised into display folders. All business measures sit on the <code>_Measures</code> table; the three <em>…Value</em> measures sit on their what-if parameter tables.</p>
+
+  <h4>1 · Sales</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Total Sales</td><td>$</td><td><code>SUM ( Fact_Sales[SalesAmount] )</code></td></tr>
+    <tr><td>Total COGS</td><td>$</td><td><code>SUM ( Fact_Sales[COGS] )</code></td></tr>
+    <tr><td>Gross Profit</td><td>$</td><td><code>[Total Sales] - [Total COGS]</code></td></tr>
+    <tr><td>Gross Margin %</td><td>%</td><td><code>DIVIDE ( [Gross Profit], [Total Sales] )</code></td></tr>
+    <tr><td>Total Discount</td><td>$</td><td><code>SUM ( Fact_Sales[DiscountAmount] )</code></td></tr>
+    <tr><td>Discount Rate %</td><td>%</td><td><code>DIVIDE ( [Total Discount], [Total Sales] + [Total Discount] )</code></td></tr>
+  </table>
+
+  <h4>2 · Volume</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Total Quantity</td><td>#</td><td><code>SUM ( Fact_Sales[Quantity] )</code></td></tr>
+    <tr><td>Order Count</td><td>#</td><td><code>DISTINCTCOUNT ( Fact_Sales[OrderNumber] )</code></td></tr>
+    <tr><td>Sales Line Count</td><td>#</td><td><code>COUNTROWS ( Fact_Sales )</code></td></tr>
+    <tr><td>Avg Order Value</td><td>$</td><td><code>DIVIDE ( [Total Sales], [Order Count] )</code></td></tr>
+    <tr><td>Units per Order</td><td>#.0</td><td><code>DIVIDE ( [Total Quantity], [Order Count] )</code></td></tr>
+  </table>
+
+  <h4>3 · Customer</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Active Customers</td><td>#</td><td><code>DISTINCTCOUNT ( Fact_Sales[CustomerKey] )</code></td></tr>
+    <tr><td>Revenue per Customer</td><td>$</td><td><code>DIVIDE ( [Total Sales], [Active Customers] )</code></td></tr>
+    <tr><td>New Customers</td><td>#</td><td>Counts customers whose <em>first-ever</em> order falls in the selected period (uses <code>ALLEXCEPT</code> to find each customer's first OrderDate, then tests it against the visible dates)</td></tr>
+    <tr><td>Returning Customers</td><td>#</td><td><code>[Active Customers] - [New Customers]</code></td></tr>
+    <tr><td>% New Customers</td><td>%</td><td><code>DIVIDE ( [New Customers], [Active Customers] )</code></td></tr>
+  </table>
+  <pre>New Customers =
+VAR CurrentDates = VALUES ( Dim_Date[Date] )
+RETURN
+CALCULATE (
+    DISTINCTCOUNT ( Fact_Sales[CustomerKey] ),
+    FILTER (
+        VALUES ( Fact_Sales[CustomerKey] ),
+        CALCULATE ( MIN ( Fact_Sales[OrderDate] ),
+            ALLEXCEPT ( Fact_Sales, Fact_Sales[CustomerKey] ) ) IN CurrentDates
+    )
+)</pre>
+
+  <h4>4 · Time Intelligence</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Sales PY</td><td>$</td><td><code>CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )</code></td></tr>
+    <tr><td>Sales YoY</td><td>$</td><td><code>[Total Sales] - [Sales PY]</code></td></tr>
+    <tr><td>Sales YoY %</td><td>%</td><td><code>DIVIDE ( [Sales YoY], [Sales PY] )</code></td></tr>
+    <tr><td>Sales MoM %</td><td>%</td><td><code>DIVIDE ( [Total Sales] - prevMonth, prevMonth )</code> where prevMonth = <code>CALCULATE([Total Sales], DATEADD(Dim_Date[Date],-1,MONTH))</code></td></tr>
+    <tr><td>Sales YTD / QTD / MTD</td><td>$</td><td><code>TOTALYTD / TOTALQTD / TOTALMTD ( [Total Sales], Dim_Date[Date] )</code></td></tr>
+    <tr><td>Sales Rolling 3M Avg</td><td>$</td><td><code>CALCULATE ( DIVIDE([Total Sales],3), DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -3, MONTH) )</code></td></tr>
+    <tr><td>Sales MAT</td><td>$</td><td><code>CALCULATE ( [Total Sales], DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -12, MONTH) )</code> (moving annual total)</td></tr>
+  </table>
+
+  <h4>5 · Targets</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Total Target</td><td>$</td><td><code>SUM ( Fact_Targets[TargetAmount] )</code></td></tr>
+    <tr><td>Sales vs Target %</td><td>%</td><td><code>DIVIDE ( [Total Sales], [Total Target] )</code> (attainment)</td></tr>
+    <tr><td>Target Variance</td><td>$</td><td><code>[Total Sales] - [Total Target]</code></td></tr>
+    <tr><td>Target Variance %</td><td>%</td><td><code>DIVIDE ( [Target Variance], [Total Target] )</code></td></tr>
+  </table>
+
+  <h4>6 · Scenario (What-If)</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Projected Sales</td><td>$</td><td><code>[Total Sales] * (1+PriceChg) * (1+DemandUplift) * (1−ExtraDisc)</code></td></tr>
+    <tr><td>Projected Gross Profit</td><td>$</td><td>Projected revenue − <code>[Total COGS]*(1+DemandUplift)</code> (cost scales with volume only)</td></tr>
+    <tr><td>Projected Margin %</td><td>%</td><td><code>DIVIDE ( [Projected Gross Profit], [Projected Sales] )</code></td></tr>
+    <tr><td>Sales Uplift Delta</td><td>$</td><td><code>[Projected Sales] - [Total Sales]</code></td></tr>
+    <tr><td>Sales Uplift %</td><td>%</td><td><code>DIVIDE ( [Sales Uplift Delta], [Total Sales] )</code></td></tr>
+  </table>
+
+  <h4>7 · Ranking</h4>
+  <table>
+    <tr><th>Measure</th><th>Format</th><th>DAX</th></tr>
+    <tr><td>Product Rank</td><td>#</td><td><code>RANKX ( ALL(Dim_Product[ProductName]), [Total Sales],, DESC )</code></td></tr>
+    <tr><td>Product ABC Segment</td><td>A/B/C</td><td><code>SWITCH(TRUE(), rank≤20%→"A", ≤50%→"B", "C")</code> by cumulative revenue rank</td></tr>
+  </table>
+</section>
+
+<section id="whatif">
+  <h2><span class="num">7</span>What-If Parameters &amp; Calculation Group</h2>
+
+  <h3><span class="pill calc">PARAM</span> Three What-If parameters</h3>
+  <p>Each is a calculated table built with <code>GENERATESERIES</code> plus a <code>SELECTEDVALUE</code> measure that reads the slider position. They drive the Scenario page.</p>
+  <table>
+    <tr><th>Parameter table</th><th>Range / step</th><th>Value measure</th></tr>
+    <tr><td>Price Change %</td><td>−20% … +20%, step 1%</td><td><code>Price Change Value = SELECTEDVALUE('Price Change %'[Price Change %], 0)</code></td></tr>
+    <tr><td>Extra Discount %</td><td>0% … 30%, step 1%</td><td><code>Extra Discount Value = SELECTEDVALUE('Extra Discount %'[Extra Discount %], 0)</code></td></tr>
+    <tr><td>Demand Uplift %</td><td>−20% … +50%, step 5%</td><td><code>Demand Uplift Value = SELECTEDVALUE('Demand Uplift %'[Demand Uplift %], 0)</code></td></tr>
+  </table>
+
+  <h3><span class="pill grp">CALC GROUP</span> Time Intelligence</h3>
+  <p>A calculation group that re-expresses <em>any</em> selected measure through a time lens chosen in one slicer — so you don't need to author the same time variant for every measure.</p>
+  <table>
+    <tr><th>Calculation item</th><th>Expression</th></tr>
+    <tr><td>Current</td><td><code>SELECTEDMEASURE ()</code></td></tr>
+    <tr><td>Prior Year</td><td><code>CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )</code></td></tr>
+    <tr><td>YTD</td><td><code>CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Dim_Date[Date] ) )</code></td></tr>
+    <tr><td>Rolling 12M</td><td><code>CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( Dim_Date[Date], MAX(Dim_Date[Date]), -12, MONTH ) )</code></td></tr>
+  </table>
+  <p class="small muted">On the Sales Trends page, the "Time Calc" slicer drives this group.</p>
+</section>
+
+<section id="visuals">
+  <h2><span class="num">8</span>Visualizations — page by page</h2>
+  <p class="lead">6 pages, ~75 visuals. Each page has a full-width dropdown slicer bar (categorical slicers) and a balanced grid. Below: every visual, its type, what it shows, and the field bindings.</p>
+  <div class="note"><strong>About the images:</strong> these are <em>layout previews</em> from the pbi-cli preview server, showing each page’s real arrangement and visual types. Actual rendered colours/data appear in Power BI Desktop.</div>
+
+  <h3>Page 1 · Executive Overview</h3>
+  <img class="shot" src="assets/page1_overview.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Filters</td><td>3 dropdown slicers</td><td>Dim_Date[Year], Fact_Sales[Channel], Dim_Category[Category]</td></tr>
+    <tr><td>KPI cards (×5)</td><td>card</td><td>Total Sales · Gross Margin % · Order Count · Avg Order Value · Sales YoY %</td></tr>
+    <tr><td>Revenue Trend vs Prior Year</td><td>line</td><td>axis Dim_Date[MonthYear]; values Total Sales + Sales PY</td></tr>
+    <tr><td>Sales by Category</td><td>clustered bar</td><td>Dim_Category[Category] × Total Sales</td></tr>
+    <tr><td>Sales by City</td><td>map</td><td>Dim_Store[City] sized by Total Sales</td></tr>
+    <tr><td>Sales by Channel</td><td>donut</td><td>Fact_Sales[Channel] × Total Sales</td></tr>
+    <tr><td>Region Performance</td><td>matrix</td><td>rows Dim_Store[Region]; Total Sales, Gross Profit, Sales YoY %</td></tr>
+    <tr><td>Top Products</td><td>bar</td><td>Dim_Product[ProductName] × Total Sales</td></tr>
+  </table>
+
+  <h3>Page 2 · Sales Trends &amp; Targets</h3>
+  <img class="shot" src="assets/page2_trends.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Filters</td><td>3 dropdown slicers</td><td>Year, <strong>Time Calc</strong> (calc group), Category</td></tr>
+    <tr><td>Sales vs Target</td><td>KPI</td><td>indicator Total Sales; goal Total Target</td></tr>
+    <tr><td>Cards (×4)</td><td>card</td><td>Target Variance · Sales vs Target % · Sales MAT · Sales Rolling 3M Avg</td></tr>
+    <tr><td>Sales with 3-Month Moving Average</td><td>line</td><td>MonthYear × Total Sales + Sales Rolling 3M Avg</td></tr>
+    <tr><td>Sales vs Target</td><td>gauge</td><td>value Total Sales; max Total Target</td></tr>
+    <tr><td>YoY Movement by Month</td><td>waterfall</td><td>MonthYear × Sales YoY</td></tr>
+    <tr><td>Category Performance</td><td>matrix</td><td>rows Dim_Category[Category]; Total Sales, Gross Profit, Sales YoY %</td></tr>
+  </table>
+
+  <h3>Page 3 · Product &amp; Category</h3>
+  <img class="shot" src="assets/page3_product.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Filters</td><td>3 dropdown slicers</td><td>Year, Category, Dim_Product[Brand]</td></tr>
+    <tr><td>Cards (×3)</td><td>card</td><td>Total Sales · Gross Margin % · Total Quantity</td></tr>
+    <tr><td>Top Products by Revenue</td><td>bar</td><td>ProductName × Total Sales</td></tr>
+    <tr><td>Margin vs Revenue</td><td>scatter</td><td>X Total Sales, Y Gross Margin %, detail ProductName</td></tr>
+    <tr><td>Revenue by Subcategory</td><td>treemap</td><td>Dim_Product[Subcategory] × Total Sales</td></tr>
+    <tr><td>Product Detail (ABC)</td><td>table</td><td>ProductName, Category, Total Sales, Gross Margin %, Total Quantity, Product Rank, Product ABC Segment</td></tr>
+  </table>
+
+  <h3>Page 4 · Customer Insights</h3>
+  <img class="shot" src="assets/page4_customer.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Filters</td><td>3 dropdown slicers</td><td>Year, Dim_Customer[Segment], Dim_Customer[Region]</td></tr>
+    <tr><td>Cards (×4)</td><td>card</td><td>Active Customers · New Customers · % New Customers · Revenue per Customer</td></tr>
+    <tr><td>Sales by Segment</td><td>donut</td><td>Segment × Total Sales</td></tr>
+    <tr><td>New vs Returning Customers</td><td>clustered column</td><td>MonthYear × New Customers + Returning Customers</td></tr>
+    <tr><td>Sales by Age Band</td><td>bar</td><td>Dim_Customer[AgeBand] × Total Sales</td></tr>
+    <tr><td>Customer Geography</td><td>matrix</td><td>rows Country; Total Sales, Active Customers, Avg Order Value</td></tr>
+    <tr><td>Sales by Gender</td><td>donut</td><td>Dim_Customer[Gender] × Total Sales</td></tr>
+  </table>
+
+  <h3>Page 5 · What-If Scenario Planner</h3>
+  <img class="shot" src="assets/page5_scenario.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Levers (×3)</td><td>numeric slider slicers</td><td>Price Change % · Extra Discount % · Demand Uplift %</td></tr>
+    <tr><td>Cards (×6)</td><td>card</td><td>Current Sales · Projected Sales · Sales Δ · Current Margin % · Projected Margin % · Sales Uplift %</td></tr>
+    <tr><td>Current vs Projected Sales by Category</td><td>clustered column</td><td>Category × Total Sales + Projected Sales</td></tr>
+  </table>
+  <div class="note"><strong>Demo tip:</strong> raise <em>Extra Discount</em> and watch Projected Sales climb while Projected Margin % falls — then find the price/discount/demand mix that grows Sales Δ without eroding margin.</div>
+
+  <h3>Page 6 · Insights &amp; Narrative</h3>
+  <img class="shot" src="assets/page6_insights.png" alt="Layout preview">
+  <p class="cap">Layout preview — real arrangement &amp; visual types (colours are the preview tool’s coding, not the report theme).</p>
+  <table>
+    <tr><th>Visual</th><th>Type</th><th>Binding</th></tr>
+    <tr><td>Cards (×4)</td><td>card</td><td>Total Sales · Gross Margin % · Sales YoY % · Active Customers</td></tr>
+    <tr><td>Revenue Trend vs Prior Year</td><td>line</td><td>MonthYear × Total Sales + Sales PY</td></tr>
+    <tr><td>Sales by Year</td><td>clustered column</td><td>Dim_Date[Year] × Total Sales</td></tr>
+    <tr><td>Category Mix</td><td>treemap</td><td>Category × Total Sales</td></tr>
+    <tr><td>Category Performance</td><td>matrix</td><td>Category; Total Sales, Gross Margin %, Sales YoY %</td></tr>
+  </table>
+</section>
+
+<section id="insights">
+  <h2><span class="num">9</span>Business Insights &amp; Recommendations</h2>
+  <h3>What the data says</h3>
+  <ul>
+    <li><strong>Steady growth with a strong Q4.</strong> Revenue rose $7.1M → $7.9M → $9.4M (2023→2025, ~14% CAGR), with Nov–Dec each year ≈ 1.5× the spring baseline.</li>
+    <li><strong>Category mix:</strong> Electronics 42.9%, Sports &amp; Outdoors 21.1%, Home &amp; Kitchen 17.7%, Apparel 11.9%, Beauty &amp; Health 6.4%. Beauty is small but highest-margin.</li>
+    <li><strong>Channel shift:</strong> Online is ~36% of revenue and climbing year over year; In-Store ~64%.</li>
+    <li><strong>Customers:</strong> ~30–40% of buyers each year are net-new, but Corporate customers spend the most per head.</li>
+    <li><strong>Targets:</strong> attainment is uneven across Region × Category — some cells consistently beat plan, others lag.</li>
+  </ul>
+  <h3>Recommendations</h3>
+  <ol>
+    <li><strong>Own Q4</strong> — pull promotional inventory forward and staff for the Nov–Dec surge; it's the single biggest revenue lever.</li>
+    <li><strong>Protect margin on discount-led categories</strong> — use the What-If planner to cap extra discount where projected margin drops below ~39%.</li>
+    <li><strong>Invest behind the online channel</strong> — it is structurally taking share.</li>
+    <li><strong>Grow revenue-per-customer</strong> by converting new buyers into repeat Corporate-style accounts.</li>
+  </ol>
+</section>
+
+<section id="repro">
+  <h2><span class="num">10</span>Reproduce &amp; Maintain</h2>
+  <h4>Regenerate the dummy data (deterministic)</h4>
+  <pre>python scripts/generate_data.py      # rewrites data/*.csv with a fixed seed</pre>
+  <p class="small muted">Column names never change, so the model keeps working — only the values refresh. After regenerating, refresh the model in Desktop.</p>
+  <h4>Validate the project (offline)</h4>
+  <pre>python scripts/validate_tmdl.py      # parses the model with the real AS TMDL parser
+python scripts/check_report_refs.py  # every visual field resolves &amp; is the right kind
+pbi report validate                  # PBIR structure / JSON</pre>
+  <h4>Rebuild / re-lay-out the report</h4>
+  <pre>bash scripts/build_visuals.sh        # (re)creates all visuals
+bash scripts/layout2.sh              # applies the balanced grid layout
+python scripts/fix_field_kinds.py    # ensures slicer/column refs are Column, not Measure</pre>
+  <div class="note"><strong>Editing tip:</strong> close Power BI Desktop before editing project files with scripts (Desktop locks/overwrites on save). Re-open afterwards.</div>
+</section>
+
+<section id="tooling">
+  <h2><span class="num">11</span>How this report was built (tools, skills &amp; MCP)</h2>
+  <p class="lead">The entire solution was produced with <strong>Claude Code</strong> (Anthropic's agentic CLI) driving a set of Claude skills, the <code>pbi-cli</code> command-line tool, an MCP server, and Python — no manual clicking in Power BI Desktop except the final open/refresh and theme apply.</p>
+
+  <h4>Claude Code skills used</h4>
+  <table>
+    <tr><th>Skill</th><th>Purpose here</th></tr>
+    <tr><td>superpowers : brainstorming</td><td>Scoped the demo (domain, KPIs, data volume) before building</td></tr>
+    <tr><td>power-bi-report</td><td>Scaffolded the PBIR project, validated structure, ran the preview server</td></tr>
+    <tr><td>power-bi-modeling</td><td>Guidance for tables, columns, measures, relationships, hierarchies, calc group</td></tr>
+    <tr><td>power-bi-deployment</td><td>TMDL format / model lifecycle reference</td></tr>
+    <tr><td>power-bi-visuals</td><td>Added &amp; bound all visuals; bulk operations</td></tr>
+    <tr><td>power-bi-themes</td><td>Theme JSON structure and <code>set-theme</code></td></tr>
+  </table>
+
+  <h4>CLI — <code>pbi-cli</code> (pbi)</h4>
+  <p>The Power BI CLI that reads/writes the PBIP files directly (no live connection needed for the report layer). Commands used:</p>
+  <pre>pbi report create / add-page / set-background / set-theme / validate / preview
+pbi visual add / bind / update / set-container / bulk-delete
+pbi filters add-topn</pre>
+
+  <h4>MCP server — Playwright</h4>
+  <p>The <strong>Playwright MCP</strong> (browser automation) was used to <em>see</em> the report layout: it navigated to the <code>pbi report preview</code> server and captured full-page screenshots of all 6 pages, which were used to diagnose blank space and verify the re-grid. (Playwright drives a browser, so it screenshots the HTML preview — not the native Desktop app.)</p>
+
+  <h4>Python</h4>
+  <table>
+    <tr><th>Script</th><th>Stack</th><th>Role</th></tr>
+    <tr><td>generate_data.py</td><td>pandas, numpy</td><td>Deterministic dummy-data generator (seasonality, growth, promos)</td></tr>
+    <tr><td>validate_tmdl.py</td><td>pythonnet + Microsoft.AnalysisServices.Tabular.dll</td><td>Parses the model with the <em>same</em> TMDL engine Power BI uses — offline validation</td></tr>
+    <tr><td>check_report_refs.py</td><td>pythonnet</td><td>Verifies every visual field resolves to a real model object and is the correct kind (measure vs column)</td></tr>
+    <tr><td>fix_field_kinds.py</td><td>pythonnet</td><td>Corrects Measure/Column mis-classification in visual bindings</td></tr>
+  </table>
+
+  <h4>Hand-authored</h4>
+  <p>The TMDL model files and some PBIR JSON (advanced visual roles, slicer dropdown mode, page backgrounds) were written/patched directly as text, then validated with the tools above.</p>
+
+  <div class="ok"><strong>Why this matters for KT:</strong> the whole project is text + scripts, so it is fully reproducible and version-controllable. Re-running the scripts in section 10 regenerates the data and rebuilds the report deterministically — no GUI steps to document.</div>
+</section>
+
+<footer>
+  RetailVista — Power BI demo &amp; knowledge-transfer document · generated for client walkthrough · figures reflect the current generated dataset (2023–2025).
+</footer>
+
+</main>
+</div>
+</body>
+</html>

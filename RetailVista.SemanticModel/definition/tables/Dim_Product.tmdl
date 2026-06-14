@@ -1,0 +1,76 @@
+table Dim_Product
+	lineageTag: 3d289018-2baa-43a6-a2a8-5f941040f662
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb0640be-d0fc-483b-b45f-dbd627d75938
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column ProductName
+		dataType: string
+		lineageTag: 58d5f9a2-9249-479d-a76f-7ba14c185aae
+		summarizeBy: none
+		sourceColumn: ProductName
+
+	column Subcategory
+		dataType: string
+		lineageTag: d07bcf0f-f8d1-4e09-91ba-f338ab95f08c
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+	column Category
+		dataType: string
+		lineageTag: 92b26899-c54b-46da-99a8-80ea482a58e8
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Brand
+		dataType: string
+		lineageTag: 8ec47284-dd3d-4f76-9a3d-1ab228b7fb41
+		summarizeBy: none
+		sourceColumn: Brand
+
+	column ListPrice
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2f447c88-dfda-4add-b4ed-67df3b659afd
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+	column StandardCost
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0d434b87-4121-434f-861f-4528c0938e52
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 7d8f0f3b-f2e7-4b63-a9ee-420b5d316a3d
+
+		level Category
+			lineageTag: 56989132-ad9a-4f13-a3d2-23e2c2cbc95f
+			column: Category
+
+		level Subcategory
+			lineageTag: 050fb0ba-97ad-4aa4-85e0-b202ac159a4c
+			column: Subcategory
+
+		level Product
+			lineageTag: 0ea8f620-07d1-4015-b8f8-08e2b8ec1f64
+			column: ProductName
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"ProductKey", Int64.Type}, {"ProductName", type text}, {"Subcategory", type text}, {"Category", type text}, {"Brand", type text}, {"ListPrice", type number}, {"StandardCost", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

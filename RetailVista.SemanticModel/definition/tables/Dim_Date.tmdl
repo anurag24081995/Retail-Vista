@@ -1,0 +1,138 @@
+table Dim_Date
+	lineageTag: 41398859-e961-4c90-a30e-b2c32769aed3
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a8bc1892-429a-4907-ac1b-cf54c3740086
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: daa2962c-dd7c-4e99-8eee-011a167c151b
+		summarizeBy: none
+		sourceColumn: DateKey
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a8c1fe4f-92f8-46a0-aa2f-4cd4566c2121
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: d78fe98e-c4e1-4242-96d9-e94906310a71
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: QuarterNo
+
+	column QuarterNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e8e4bbf9-b5c7-4f9f-a59f-4fdf60e7b333
+		summarizeBy: none
+		sourceColumn: QuarterNo
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d1ee787e-e0e7-4d24-a97f-3461c02c9a20
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column MonthName
+		dataType: string
+		lineageTag: 8b91e910-93c1-4d9f-be58-84b08612c413
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNo
+
+	column MonthYear
+		dataType: string
+		lineageTag: 72c7ccf1-d77d-4db3-9ad2-a4b2a14230b4
+		summarizeBy: none
+		sourceColumn: MonthYear
+		sortByColumn: MonthYearSort
+
+	column MonthYearSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e0001df-7c1e-40d0-96ce-a087e6864189
+		summarizeBy: none
+		sourceColumn: MonthYearSort
+
+	column WeekOfYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 17e720da-d1f0-42a5-99bf-8bd4ac49a10f
+		summarizeBy: none
+		sourceColumn: WeekOfYear
+
+	column DayNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f5cb285-0529-45e6-92cc-1cf30fc58287
+		summarizeBy: none
+		sourceColumn: DayNo
+
+	column DayName
+		dataType: string
+		lineageTag: 171bdfee-b658-49b1-851a-c7e22f35898b
+		summarizeBy: none
+		sourceColumn: DayName
+
+	column IsWeekend
+		dataType: string
+		lineageTag: 152ff4c4-1368-40ee-a4fb-7b66f765c7df
+		summarizeBy: none
+		sourceColumn: IsWeekend
+
+	column FiscalYear
+		dataType: int64
+		formatString: 0
+		lineageTag: b2cd03e7-928e-4450-883f-aab2771b9c32
+		summarizeBy: none
+		sourceColumn: FiscalYear
+
+	column FiscalYearLabel
+		dataType: string
+		lineageTag: 19dd988b-8ffc-47fd-841a-04cbebd49e17
+		summarizeBy: none
+		sourceColumn: FiscalYearLabel
+
+	hierarchy 'Calendar Hierarchy'
+		lineageTag: 6caddfc0-8a88-4f76-9a06-7dca2d9cc045
+
+		level Year
+			lineageTag: 395c855e-f489-4ab0-a361-0018b552f56b
+			column: Year
+
+		level Quarter
+			lineageTag: 5204e04c-c426-406e-8d8b-395d1f22f5e5
+			column: Quarter
+
+		level Month
+			lineageTag: d26ba16f-59ad-4d27-b39a-6d11396a6879
+			column: MonthName
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"DateKey", Int64.Type}, {"Year", Int64.Type}, {"Quarter", type text}, {"QuarterNo", Int64.Type}, {"MonthNo", Int64.Type}, {"MonthName", type text}, {"MonthYear", type text}, {"MonthYearSort", Int64.Type}, {"WeekOfYear", Int64.Type}, {"DayNo", Int64.Type}, {"DayName", type text}, {"IsWeekend", type text}, {"FiscalYear", Int64.Type}, {"FiscalYearLabel", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

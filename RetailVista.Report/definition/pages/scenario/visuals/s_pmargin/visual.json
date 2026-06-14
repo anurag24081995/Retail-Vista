@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "s_pmargin",
+  "position": {
+    "x": 650,
+    "y": 170,
+    "z": 7,
+    "height": 130,
+    "width": 294,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Margin %"
+                }
+              },
+              "queryRef": "_Measures.Projected Margin %",
+              "nativeQueryRef": "Projected Margin %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Projected Margin %'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

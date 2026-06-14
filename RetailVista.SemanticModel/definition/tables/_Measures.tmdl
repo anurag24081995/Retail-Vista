@@ -1,0 +1,230 @@
+/// Dedicated measures table (no data rows). Keeps all business logic in one
+/// place, organised into display folders.
+table _Measures
+	lineageTag: b51620c9-dfc5-40a7-b172-bfe2840af1c8
+
+	measure 'Total Sales' = SUM ( Fact_Sales[SalesAmount] )
+		formatString: \$#,##0
+		displayFolder: 1 Sales
+		lineageTag: abc0a43e-bb17-445c-9523-b1fc322eaeed
+
+	measure 'Total COGS' = SUM ( Fact_Sales[COGS] )
+		formatString: \$#,##0
+		displayFolder: 1 Sales
+		lineageTag: ffdf7caf-9f64-4178-a0fa-b1fb4385e7b2
+
+	measure 'Gross Profit' = [Total Sales] - [Total COGS]
+		formatString: \$#,##0
+		displayFolder: 1 Sales
+		lineageTag: 9b499300-3923-408c-b27f-1fe88dfe19cc
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Total Sales] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: c241606b-d0be-41b4-82c4-ec8e5cb145b4
+
+	measure 'Total Discount' = SUM ( Fact_Sales[DiscountAmount] )
+		formatString: \$#,##0
+		displayFolder: 1 Sales
+		lineageTag: 8724f263-4526-4039-a651-dab38fedf0a6
+
+	measure 'Discount Rate %' = DIVIDE ( [Total Discount], [Total Sales] + [Total Discount] )
+		formatString: 0.0%
+		displayFolder: 1 Sales
+		lineageTag: 2f32f6c7-1c97-4b9e-89ac-769cc8eba65a
+
+	measure 'Total Quantity' = SUM ( Fact_Sales[Quantity] )
+		formatString: #,##0
+		displayFolder: 2 Volume
+		lineageTag: 425e8716-ce65-4410-b125-d90d2715a55d
+
+	measure 'Order Count' = DISTINCTCOUNT ( Fact_Sales[OrderNumber] )
+		formatString: #,##0
+		displayFolder: 2 Volume
+		lineageTag: cfa7451a-b4d1-4911-a78f-e1d18911fb23
+
+	measure 'Sales Line Count' = COUNTROWS ( Fact_Sales )
+		formatString: #,##0
+		displayFolder: 2 Volume
+		lineageTag: b0e7f893-3f15-4e27-889c-39754f22c5c2
+
+	measure 'Avg Order Value' = DIVIDE ( [Total Sales], [Order Count] )
+		formatString: \$#,##0
+		displayFolder: 2 Volume
+		lineageTag: 957b12af-ebd8-44ac-bf1d-bed5f86ed50b
+
+	measure 'Units per Order' = DIVIDE ( [Total Quantity], [Order Count] )
+		formatString: #,##0.0
+		displayFolder: 2 Volume
+		lineageTag: e4cf3d00-07cb-4138-82ac-0635192fc51b
+
+	measure 'Active Customers' = DISTINCTCOUNT ( Fact_Sales[CustomerKey] )
+		formatString: #,##0
+		displayFolder: 3 Customer
+		lineageTag: 49d681cb-1c78-40b8-9ee5-13275021af20
+
+	measure 'Revenue per Customer' = DIVIDE ( [Total Sales], [Active Customers] )
+		formatString: \$#,##0
+		displayFolder: 3 Customer
+		lineageTag: 863fce19-5d47-4db3-a1c5-61bdc5aaa6fe
+
+	measure 'New Customers' =
+			VAR CurrentDates = VALUES ( Dim_Date[Date] )
+			RETURN
+			CALCULATE (
+			    DISTINCTCOUNT ( Fact_Sales[CustomerKey] ),
+			    FILTER (
+			        VALUES ( Fact_Sales[CustomerKey] ),
+			        CALCULATE ( MIN ( Fact_Sales[OrderDate] ), ALLEXCEPT ( Fact_Sales, Fact_Sales[CustomerKey] ) ) IN CurrentDates
+			    )
+			)
+		formatString: #,##0
+		displayFolder: 3 Customer
+		lineageTag: 1f332440-114a-46f2-96e6-6af90f1157ad
+
+	measure 'Returning Customers' = [Active Customers] - [New Customers]
+		formatString: #,##0
+		displayFolder: 3 Customer
+		lineageTag: e9648f5c-ef03-4842-82ec-1fb5f5ac936c
+
+	measure '% New Customers' = DIVIDE ( [New Customers], [Active Customers] )
+		formatString: 0.0%
+		displayFolder: 3 Customer
+		lineageTag: 1188572c-4d34-4cde-ab2c-15e9405e402b
+
+	measure 'Sales PY' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( Dim_Date[Date] ) )
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 7b08e50f-f1f6-44b7-9d9d-032d1085141f
+
+	measure 'Sales YoY' = [Total Sales] - [Sales PY]
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 89790288-d178-4dc6-9b68-6153d50f2608
+
+	measure 'Sales YoY %' = DIVIDE ( [Sales YoY], [Sales PY] )
+		formatString: 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: cb3059a6-4967-4559-ac61-42a339888180
+
+	measure 'Sales MoM %' =
+			VAR Prev = CALCULATE ( [Total Sales], DATEADD ( Dim_Date[Date], -1, MONTH ) )
+			RETURN
+			DIVIDE ( [Total Sales] - Prev, Prev )
+		formatString: 0.0%
+		displayFolder: 4 Time Intelligence
+		lineageTag: f54062d0-9778-40bd-b3e0-25caee49772f
+
+	measure 'Sales YTD' = TOTALYTD ( [Total Sales], Dim_Date[Date] )
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 2e1c80ba-e1ac-403b-8c67-5ef0f0495e39
+
+	measure 'Sales QTD' = TOTALQTD ( [Total Sales], Dim_Date[Date] )
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 30213f1b-4c16-4bf1-b1bc-4b9d36889e0a
+
+	measure 'Sales MTD' = TOTALMTD ( [Total Sales], Dim_Date[Date] )
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 0c87e3cb-b99b-4713-9918-e443912e1558
+
+	measure 'Sales Rolling 3M Avg' =
+			CALCULATE (
+			    DIVIDE ( [Total Sales], 3 ),
+			    DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -3, MONTH )
+			)
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 4ac36d2a-fe08-4246-a580-8c43e4959ab2
+
+	measure 'Sales MAT' = CALCULATE ( [Total Sales], DATESINPERIOD ( Dim_Date[Date], MAX ( Dim_Date[Date] ), -12, MONTH ) )
+		formatString: \$#,##0
+		displayFolder: 4 Time Intelligence
+		lineageTag: 35fc7c54-9876-4b51-aa90-2138f1771ae4
+
+	measure 'Total Target' = SUM ( Fact_Targets[TargetAmount] )
+		formatString: \$#,##0
+		displayFolder: 5 Targets
+		lineageTag: 766d6d58-9d0f-485e-aab4-30486e3922b0
+
+	measure 'Sales vs Target %' = DIVIDE ( [Total Sales], [Total Target] )
+		formatString: 0.0%
+		displayFolder: 5 Targets
+		lineageTag: 6a8f4bf9-b58c-4c2e-a299-03a93825d2d7
+
+	measure 'Target Variance' = [Total Sales] - [Total Target]
+		formatString: \$#,##0
+		displayFolder: 5 Targets
+		lineageTag: cb8f7307-1d38-4142-9253-0ddc888f8624
+
+	measure 'Target Variance %' = DIVIDE ( [Target Variance], [Total Target] )
+		formatString: 0.0%
+		displayFolder: 5 Targets
+		lineageTag: d07dafc0-b398-49ee-87d4-41cacb884ed0
+
+	measure 'Projected Sales' =
+			VAR pc = [Price Change Value]
+			VAR du = [Demand Uplift Value]
+			VAR ed = [Extra Discount Value]
+			RETURN
+			[Total Sales] * ( 1 + pc ) * ( 1 + du ) * ( 1 - ed )
+		formatString: \$#,##0
+		displayFolder: 6 Scenario
+		lineageTag: eb9ef466-0720-4183-9d58-ec5a68e90632
+
+	measure 'Projected Gross Profit' =
+			VAR pc = [Price Change Value]
+			VAR du = [Demand Uplift Value]
+			VAR ed = [Extra Discount Value]
+			VAR ProjRevenue = [Total Sales] * ( 1 + pc ) * ( 1 + du ) * ( 1 - ed )
+			VAR ProjCogs = [Total COGS] * ( 1 + du )
+			RETURN
+			ProjRevenue - ProjCogs
+		formatString: \$#,##0
+		displayFolder: 6 Scenario
+		lineageTag: 55a18888-bac2-477e-ba1e-3cec7a1c1a4d
+
+	measure 'Projected Margin %' = DIVIDE ( [Projected Gross Profit], [Projected Sales] )
+		formatString: 0.0%
+		displayFolder: 6 Scenario
+		lineageTag: 08d893fe-7692-4e75-a55d-8a699481c7db
+
+	measure 'Sales Uplift Delta' = [Projected Sales] - [Total Sales]
+		formatString: \$#,##0
+		displayFolder: 6 Scenario
+		lineageTag: 0addf5f5-ae36-422e-b923-504ebe375f01
+
+	measure 'Sales Uplift %' = DIVIDE ( [Sales Uplift Delta], [Total Sales] )
+		formatString: 0.0%
+		displayFolder: 6 Scenario
+		lineageTag: de1dc586-d1eb-4d94-8d38-b7633cc96ca5
+
+	measure 'Product Rank' = RANKX ( ALL ( Dim_Product[ProductName] ), [Total Sales],, DESC )
+		formatString: 0
+		displayFolder: 7 Ranking
+		lineageTag: 326cd525-e263-4268-9e49-4b284f401512
+
+	measure 'Product ABC Segment' =
+			VAR _rank = RANKX ( ALL ( Dim_Product[ProductName] ), [Total Sales],, DESC )
+			VAR _count = COUNTROWS ( ALL ( Dim_Product[ProductName] ) )
+			VAR _pct = DIVIDE ( _rank, _count )
+			RETURN
+			SWITCH ( TRUE (), _pct <= 0.2, "A", _pct <= 0.5, "B", "C" )
+		displayFolder: 7 Ranking
+		lineageTag: ef1a0d72-cef5-4312-880f-e00591d5e924
+
+	column Home
+		dataType: string
+		isHidden
+		lineageTag: bedbdb12-844b-4e42-9a04-c0c4f99b5836
+		summarizeBy: none
+		sourceColumn: [Home]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Home", "RetailVista" )
+
+	annotation PBI_Id = MeasuresTable
+

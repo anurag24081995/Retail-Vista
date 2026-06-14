@@ -1,0 +1,83 @@
+table Dim_Customer
+	lineageTag: 6983d44e-0d1d-425d-83d3-5c3b636af0c8
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b0e6280-1552-4032-a678-87bc0bd92de5
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column CustomerName
+		dataType: string
+		lineageTag: e181123a-6633-4e88-a63a-e1d09ff69d38
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column Segment
+		dataType: string
+		lineageTag: e5460d2b-1829-4737-8945-a0a3eadb7116
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Gender
+		dataType: string
+		lineageTag: 9a901644-3059-442a-8328-110ba8a626c9
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: e044b4fa-65b6-424e-9e21-05e48299abb5
+		summarizeBy: none
+		sourceColumn: Age
+
+	column AgeBand
+		dataType: string
+		lineageTag: 9e9c660e-e2cd-4dff-a60a-583b100dd98a
+		summarizeBy: none
+		sourceColumn: AgeBand
+
+	column City
+		dataType: string
+		lineageTag: 0b32c907-d996-498d-a03f-8256b6261b8d
+		dataCategory: City
+		summarizeBy: none
+		sourceColumn: City
+
+	column Region
+		dataType: string
+		lineageTag: b917ea01-1191-42e8-a6c1-77db3ab8d865
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Country
+		dataType: string
+		lineageTag: 8e234944-9ff8-4f9e-926e-81d7cef0c432
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+	column SignupDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 29fcc080-521d-4f29-b169-4e3acbdacbb6
+		summarizeBy: none
+		sourceColumn: SignupDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dim_Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"CustomerKey", Int64.Type}, {"CustomerName", type text}, {"Segment", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"AgeBand", type text}, {"City", type text}, {"Region", type text}, {"Country", type text}, {"SignupDate", type date}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

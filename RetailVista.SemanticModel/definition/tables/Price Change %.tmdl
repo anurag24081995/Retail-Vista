@@ -1,0 +1,22 @@
+/// What-If parameter: simulated change to list price (-20% .. +20%).
+table 'Price Change %'
+	lineageTag: 5d429901-cba0-43e0-8ba5-93849e41862a
+
+	measure 'Price Change Value' = SELECTEDVALUE('Price Change %'[Price Change %], 0)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Scenario Inputs
+		lineageTag: 12a103f0-21fc-40cb-9753-88f1fc4ec196
+
+	column 'Price Change %'
+		dataType: double
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 07e8b2ee-9374-4c8d-a91c-617a41acc9e9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition 'Price Change %' = calculated
+		mode: import
+		source = GENERATESERIES(-0.2, 0.2, 0.01)
+
+	annotation PBI_Id = ParamPriceChange
+

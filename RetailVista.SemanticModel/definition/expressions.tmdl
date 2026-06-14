@@ -1,0 +1,7 @@
+/// Folder that contains the RetailVista CSV data files. Change this one value
+/// to relocate the data; every table partition reads from it.
+expression DataFolder = "C:\Users\AnuragGupta\Work\Power BI Project\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 2fca1a2d-5e08-405e-8b26-35e50ad482d1
+
+	annotation PBI_ResultType = Text
+

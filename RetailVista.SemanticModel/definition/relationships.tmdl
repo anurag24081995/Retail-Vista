@@ -1,0 +1,32 @@
+relationship rel_Sales_Date
+	fromColumn: Fact_Sales.OrderDate
+	toColumn: Dim_Date.Date
+
+relationship rel_Sales_Customer
+	fromColumn: Fact_Sales.CustomerKey
+	toColumn: Dim_Customer.CustomerKey
+
+relationship rel_Sales_Product
+	fromColumn: Fact_Sales.ProductKey
+	toColumn: Dim_Product.ProductKey
+
+relationship rel_Sales_Store
+	fromColumn: Fact_Sales.StoreKey
+	toColumn: Dim_Store.StoreKey
+
+relationship rel_Sales_Promotion
+	fromColumn: Fact_Sales.PromotionKey
+	toColumn: Dim_Promotion.PromotionKey
+
+relationship rel_Targets_Date
+	fromColumn: Fact_Targets.TargetMonth
+	toColumn: Dim_Date.Date
+
+relationship rel_Product_Category
+	fromColumn: Dim_Product.Category
+	toColumn: Dim_Category.Category
+
+relationship rel_Targets_Category
+	fromColumn: Fact_Targets.Category
+	toColumn: Dim_Category.Category
+

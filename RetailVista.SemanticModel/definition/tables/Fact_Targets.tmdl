@@ -1,0 +1,43 @@
+table Fact_Targets
+	lineageTag: 30be44f1-3d0c-4853-8099-7f95a395f042
+
+	column TargetMonth
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 1b4dac6d-cf15-48f1-b720-c52765d8ace3
+		summarizeBy: none
+		sourceColumn: TargetMonth
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Category
+		dataType: string
+		lineageTag: bd42a096-57a4-4cc7-865f-0985ae7d9420
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Region
+		dataType: string
+		lineageTag: 72421934-ae83-4afb-9f60-7a3d41f92e53
+		summarizeBy: none
+		sourceColumn: Region
+
+	column TargetAmount
+		dataType: double
+		formatString: \$#,0;(\$#,0)
+		lineageTag: 358020af-04bd-42e2-b7d9-0bdc9ef5e6f6
+		summarizeBy: sum
+		sourceColumn: TargetAmount
+
+	partition Fact_Targets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact_Targets.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"TargetMonth", type date}, {"Category", type text}, {"Region", type text}, {"TargetAmount", type number}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

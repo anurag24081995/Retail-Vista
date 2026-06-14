@@ -1,0 +1,29 @@
+/// Conformed category dimension. Independent (DATATABLE) so it can sit on the
+/// "one" side of relationships to BOTH Dim_Product and Fact_Targets without a
+/// calculated-table dependency loop. Lets one Category slicer filter Sales and
+/// Targets together.
+table Dim_Category
+	lineageTag: 5d7f0329-6777-4fb3-97ef-7d7a4297e2c8
+
+	column Category
+		dataType: string
+		lineageTag: d54bb7d6-4cf5-48a3-988f-2b5202a45f75
+		summarizeBy: none
+		sourceColumn: [Category]
+
+	partition Dim_Category = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Category", STRING,
+				    {
+				        { "Electronics" },
+				        { "Home & Kitchen" },
+				        { "Apparel" },
+				        { "Sports & Outdoors" },
+				        { "Beauty & Health" }
+				    }
+				)
+
+	annotation PBI_Id = DimCategory
+

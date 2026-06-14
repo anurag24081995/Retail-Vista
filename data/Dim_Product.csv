@@ -1,0 +1,48 @@
+ProductKey,ProductName,Subcategory,Category,Brand,ListPrice,StandardCost
+1,Aurora X1,Smartphones,Electronics,Voltique,330.16,140.4
+2,Aurora X1 Pro,Smartphones,Electronics,Echo,477.5,319.86
+3,Nimbus 5,Smartphones,Electronics,Nimbus,513.85,230.44
+4,Nimbus 5 Mini,Smartphones,Electronics,Echo,153.02,85.06
+5,VoltBook 13,Laptops,Electronics,Nimbus,608.26,300.46
+6,VoltBook 15,Laptops,Electronics,Nimbus,548.97,306.38
+7,VoltBook Pro 16,Laptops,Electronics,Nimbus,396.11,269.19
+8,EchoBuds,Audio,Electronics,Voltique,551.75,274.7
+9,EchoBuds Pro,Audio,Electronics,Voltique,282.08,109.84
+10,SoundWave Speaker,Audio,Electronics,Echo,589.08,265.63
+11,StudioCans 700,Audio,Electronics,Echo,346.03,237.37
+12,PulseWatch 2,Wearables,Electronics,Voltique,167.95,80.86
+13,PulseWatch SE,Wearables,Electronics,Echo,631.48,376.2
+14,FitBand Active,Wearables,Electronics,Echo,291.16,160.06
+15,BrewMaster Coffee,Appliances,Home & Kitchen,Luma,60.73,33.27
+16,AirCrisp Fryer,Appliances,Home & Kitchen,HearthCo,87.4,42.45
+17,SwiftBlend Mixer,Appliances,Home & Kitchen,Luma,253.99,120.88
+18,TitanPan Set,Cookware,Home & Kitchen,ChefLine,110.9,48.09
+19,CeramaPot 5L,Cookware,Home & Kitchen,ChefLine,131.56,79.95
+20,ChefKnife Pro,Cookware,Home & Kitchen,Luma,212.69,139.37
+21,LumaLamp,Decor,Home & Kitchen,Luma,27.02,12.11
+22,WeaveThrow Blanket,Decor,Home & Kitchen,HearthCo,207.83,98.58
+23,AromaDiffuser,Decor,Home & Kitchen,HearthCo,151.2,78.32
+24,UrbanFlex Jacket,Menswear,Apparel,Stride,37.85,25.11
+25,CoreTee 3-Pack,Menswear,Apparel,AeroWear,84.9,44.07
+26,TrailJeans,Menswear,Apparel,Stride,126.63,62.92
+27,AeroDress,Womenswear,Apparel,AeroWear,97.41,58.71
+28,LuxeKnit Sweater,Womenswear,Apparel,AeroWear,22.38,12.54
+29,CloudLegging,Womenswear,Apparel,Stride,76.01,32.45
+30,StrideRunner,Footwear,Apparel,UrbanThread,51.22,34.9
+31,TrekBoot,Footwear,Apparel,Stride,59.69,29.14
+32,GlideSlip-On,Footwear,Apparel,UrbanThread,97.1,43.61
+33,FlexMat Pro,Fitness,Sports & Outdoors,TrailBlazer,215.07,94.53
+34,IronCore Dumbbell,Fitness,Sports & Outdoors,IronCore,100.15,69.38
+35,ResistKit,Fitness,Sports & Outdoors,Summit,366.73,202.51
+36,SummitTent 2P,Outdoor,Sports & Outdoors,Summit,97.41,52.57
+37,GlacierPack 45L,Outdoor,Sports & Outdoors,TrailBlazer,354.23,197.39
+38,TrailPole Set,Outdoor,Sports & Outdoors,Summit,202.89,122.45
+39,RoadRunner Bike,Cycling,Sports & Outdoors,TrailBlazer,193.67,130.14
+40,TrailBlazer Bike,Cycling,Sports & Outdoors,IronCore,76.64,30.06
+41,AeroHelmet,Cycling,Sports & Outdoors,IronCore,355.86,218.83
+42,GlowSerum,Skincare,Beauty & Health,VitaLife,87.47,39.43
+43,HydraCream,Skincare,Beauty & Health,PureGlow,44.85,27.49
+44,PureCleanser,Skincare,Beauty & Health,VitaLife,15.9,6.54
+45,VitaBoost,Wellness,Beauty & Health,PureGlow,24.59,14.81
+46,CalmTea Sampler,Wellness,Beauty & Health,PureGlow,55.5,35.71
+47,SleepWell Drops,Wellness,Beauty & Health,PureGlow,70.2,32.98

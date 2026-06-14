@@ -1,0 +1,48 @@
+table Dim_Promotion
+	lineageTag: 437ee4a8-5c7d-4ed9-bcff-843af1d41dbe
+
+	column PromotionKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 003378d5-e020-4e7e-bc3e-c5315fe2dee9
+		summarizeBy: none
+		sourceColumn: PromotionKey
+
+	column PromotionName
+		dataType: string
+		lineageTag: ebe65e89-b1da-4f01-98a4-a09bbc57a5c9
+		summarizeBy: none
+		sourceColumn: PromotionName
+
+	column PromotionType
+		dataType: string
+		lineageTag: b6103a71-cd2f-454d-89ed-89787c7fd34c
+		summarizeBy: none
+		sourceColumn: PromotionType
+
+	column DiscountPct
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 493f9a51-54c5-4615-9665-7c7cd703ef8c
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+	column Season
+		dataType: string
+		lineageTag: e079d489-dc81-40a2-930b-c34087a8124f
+		summarizeBy: none
+		sourceColumn: Season
+
+	partition Dim_Promotion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Dim_Promotion.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"PromotionKey", Int64.Type}, {"PromotionName", type text}, {"PromotionType", type text}, {"DiscountPct", type number}, {"Season", type text}})
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
